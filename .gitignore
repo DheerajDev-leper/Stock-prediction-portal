@@ -1,0 +1,132 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+
+# ===============================
+# Python
+# ===============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# ===============================
+# Django
+# ===============================
+db.sqlite3
+*.sqlite3
+
+# Media Files
+media/
+
+# Static Files (if collected)
+staticfiles/
+static/
+
+# Django logs
+*.log
+
+# ===============================
+# Environment Variables
+# ===============================
+.env
+.env.*
+
+# Keep example env files
+!.env.example
+
+# ===============================
+# TensorFlow / Keras
+# ===============================
+*.h5
+
+# Ignore large model files (>100MB)
+# Uncomment if your model is too large
+# *.keras
+
+# ===============================
+# Jupyter Notebook
+# ===============================
+.ipynb_checkpoints/
+
+# ===============================
+# React / Node
+# ===============================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# npm logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===============================
+# VS Code
+# ===============================
+.vscode/
+
+# ===============================
+# JetBrains IDEs
+# ===============================
+.idea/
+
+# ===============================
+# Operating System Files
+# ===============================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ===============================
+# Pytest
+# ===============================
+.pytest_cache/
+
+# ===============================
+# Coverage Reports
+# ===============================
+.coverage
+htmlcov/
+
+# ===============================
+# Build Artifacts
+# ===============================
+build/
+dist/
+
+# ===============================
+# Miscellaneous
+# ===============================
+*.swp
+*.swo
