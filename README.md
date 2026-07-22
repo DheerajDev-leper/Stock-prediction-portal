@@ -184,18 +184,6 @@ It also reports:
 
 ---
 
-## 🔮 Future Improvements
-
-- Predict the next 7–30 trading days
-- Buy / Hold / Sell recommendations
-- Candlestick charts
-- Technical indicators (RSI, MACD, Bollinger Bands)
-- News sentiment analysis
-- Watchlist functionality
-- Portfolio tracking
-- Model comparison (LSTM, XGBoost, Random Forest)
-
----
 
 ## ⚠️ Disclaimer
 
