@@ -1,7 +1,7 @@
-import axios from "axios";
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../AuthProvider";
+import axiosInstance from "../axiosinstance";
 
 function Login() {
   const [username, setUsername] = useState("");
@@ -9,15 +9,15 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const [error, setError] = useState("");
-  const {isLoggedIn, setIsLoggedIn} = useContext(AuthContext)
+  const {setIsLoggedIn} = useContext(AuthContext)
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setLoading(true);
     const userData = { username, password };
     try {
-      const response = await axios.post(
-        "http://127.0.0.1:8000/api/v1/token/",
+      const response = await axiosInstance.post(
+        "token/",
         userData,
       );
       localStorage.setItem("accessToken", response.data.access);
@@ -27,8 +27,10 @@ function Login() {
 
       navigate("/");
     } catch (error) {
-      console.error("Invalid");
-      setError("Invalid credentials");
+      setError(
+        error.response?.data?.detail
+          || "Invalid credentials"
+      );
     } finally {
       setLoading(false);
     }

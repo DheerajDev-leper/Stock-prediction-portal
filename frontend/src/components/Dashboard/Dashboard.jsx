@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import axiosInstance from '../../axiosInstance'
+import axiosInstance from '../../axiosinstance'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSpinner } from '@fortawesome/free-solid-svg-icons'
 
@@ -22,7 +22,7 @@ const Dashboard = () => {
     useEffect(()=>{
         const fetchProtectedData = async () =>{
             try{
-                const response = await axiosInstance.get('protected-view/');
+                await axiosInstance.get('protected-view/');
             }catch(error){
                 console.error('Error fetching data:', error)
             }
@@ -33,7 +33,6 @@ const Dashboard = () => {
     // Debounced company-name -> ticker suggestions
     useEffect(() => {
         if (companyQuery.trim().length < 2) {
-            setSuggestions([])
             return
         }
         const delayDebounce = setTimeout(async () => {
@@ -62,15 +61,13 @@ const Dashboard = () => {
     const handleSubmit = async (e) =>{
         e.preventDefault();
         setLoading(true)
+        setError(undefined)
         try{
             const response = await axiosInstance.post('predict/', {
                 ticker: ticker
             });
-            console.log(response.data);
             const backendRoot = import.meta.env.VITE_BACKEND_ROOT
             const plotUrl = `${backendRoot}${response.data.plot_img}`
-            console.log("Backend Root:", backendRoot);
-            console.log("Plot URL:", plotUrl);
             const ma100Url = `${backendRoot}${response.data.plot_100_dma}`
             const ma200Url = `${backendRoot}${response.data.plot_200_dma}`
             const predictionUrl = `${backendRoot}${response.data.plot_prediction}`
@@ -81,12 +78,11 @@ const Dashboard = () => {
             setMSE(response.data.mse)
             setRMSE(response.data.rmse)
             setR2(response.data.r2)
-            // Set plots
-            if(response.data.error){
-                setError(response.data.error)
-            }
         }catch(error){
-            console.error('There was an error making the API request', error)
+            const message = error.response?.data?.error
+                || error.response?.data?.ticker?.[0]
+                || 'There was an error making the prediction request.'
+            setError(message)
         }finally{
             setLoading(false);
         }
@@ -113,6 +109,7 @@ const Dashboard = () => {
                               onChange={(e) => {
                                   setCompanyQuery(e.target.value)
                                   setTicker('')
+                                  setSuggestions([])
                                   setShowSuggestions(true)
                               }}
                               onFocus={() => setShowSuggestions(true)}

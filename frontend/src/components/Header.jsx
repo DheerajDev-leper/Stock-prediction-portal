@@ -9,7 +9,7 @@ function Header() {
 
     const handleLogout = () => {
       localStorage.removeItem('accessToken')
-      localStorage.removeItem('RefreshToken')
+      localStorage.removeItem('refreshToken')
       setIsLoggedIn(false)
       navigate('/login')
     }

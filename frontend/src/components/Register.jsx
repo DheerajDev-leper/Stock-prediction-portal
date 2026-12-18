@@ -1,6 +1,6 @@
 import { useState } from "react";
-import axios from 'axios';
 import { useNavigate } from "react-router-dom";
+import axiosInstance from "../axiosinstance";
 
 
 function Register() {
@@ -20,17 +20,14 @@ function Register() {
             username, email, password
         }
         try{
-            const response = await axios.post('http://127.0.0.1:8000/api/v1/register/',userData)
-            console.log('Data',response.data)
-            console.log("Successful")
+            await axiosInstance.post('register/', userData)
             setErrors({})
             setSuccess(true)
             setTimeout(() => {
                 navigate('/login')
             }, 1500)
         }catch (error){
-            setErrors(error.response.data)
-            console.log("Error:", error.response.data)
+            setErrors(error.response?.data || { non_field_errors: ['Registration failed.'] })
         }finally{
             setLoading(false)
         }

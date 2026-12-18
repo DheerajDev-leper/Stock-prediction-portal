@@ -40,9 +40,10 @@ axiosInstance.interceptors.response.use(
                 localStorage.setItem('accessToken', response.data.access)
                 originalRequest.headers['Authorization'] = `Bearer ${response.data.access}`
                 return axiosInstance(originalRequest)
-            }catch(error){
+            }catch{
                 localStorage.removeItem('accessToken')
                 localStorage.removeItem('refreshToken')
+                window.location.assign('/login')
             }
         }
         return Promise.reject(error);
